@@ -1,0 +1,42 @@
+STABILITY max|u| at t~1, float32
+0.6 118 1.0001749
+0.7 101 0.9999705
+0.7071 100 1.0000013
+0.72 98 5.3212416e+07
+0.75 94 5.4391472e+19
+0.8 88 5.2917955e+29
+0.9 79 nan
+1.0 71 nan
+dt 0.00848528137423857
+14 0.119 [0.7523, np.float64(0.7341), np.float64(0.0181), np.float32(0.7523)]
+27 0.229 [0.1574, np.float64(0.1309), np.float64(0.0265), np.float32(0.1574)]
+40 0.339 [-0.5101, np.float64(-0.5327), np.float64(0.0226), np.float32(0.5101)]
+53 0.45 [-0.9422, np.float64(-0.9505), np.float64(0.0083), np.float32(0.9422)]
+66 0.56 [-0.9396, np.float64(-0.9297), np.float64(0.0099), np.float32(0.9396)]
+copy 50 max err over t in[0,1] 0.05399427555563666
+copy 100 max err over t in[0,1] 0.02687265216696049
+copy 200 max err over t in[0,1] 0.013383385029687835
+copy 400 max err over t in[0,1] 0.006677868719398423
+taylor 50 max err over t in[0,1] 0.0008844872717265473
+taylor 100 max err over t in[0,1] 0.00022180231784221793
+taylor 200 max err over t in[0,1] 5.5438417257025474e-05
+taylor 400 max err over t in[0,1] 1.3859159815471367e-05
+KARP-FLATT
+fig5 2 S=1.62 e=0.235
+fig5 4 S=3.04 e=0.105
+fig5 8 S=3.92 e=0.149
+fig5 16 S=4.32 e=0.180
+fig6 2 S=1.66 e=0.205
+fig6 4 S=2.40 e=0.222
+fig6 8 S=3.52 e=0.182
+fig6 16 S=3.68 e=0.223
+fig7 2 S=1.40 e=0.429
+fig7 4 S=2.00 e=0.333
+fig7 8 S=2.88 e=0.254
+fig7 16 S=3.36 e=0.251
+chain 2 1 1
+chain 4 3 2
+chain 8 7 2
+chain 16 15 2
+eager latency depth [2, 4, 8, 16]
+'@'

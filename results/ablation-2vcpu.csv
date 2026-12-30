@@ -1,0 +1,21 @@
+cells,variant,processes,layout,median_s,min_s
+1000,as in 2005,1,1x1,6.889,6.815
+1000,as in 2005,2,2x1,1.015,0.984
+1000,rows in the right order,1,1x1,1.107,1.105
+1000,rows in the right order,2,2x1,0.732,0.685
+1000,and only own part copied,1,1x1,1.110,1.106
+1000,and only own part copied,2,2x1,0.572,0.566
+1000,and no copies,1,1x1,0.817,0.816
+1000,and no copies,2,2x1,0.455,0.432
+1000,and alternating calls,1,1x1,0.819,0.818
+1000,and alternating calls,2,2x1,0.482,0.446
+2000,as in 2005,1,1x1,32.638,32.609
+2000,as in 2005,2,2x1,17.079,16.398
+2000,rows in the right order,1,1x1,4.617,4.587
+2000,rows in the right order,2,2x1,3.392,3.284
+2000,and only own part copied,1,1x1,4.642,4.507
+2000,and only own part copied,2,2x1,2.471,2.251
+2000,and no copies,1,1x1,3.768,3.564
+2000,and no copies,2,2x1,2.119,1.815
+2000,and alternating calls,1,1x1,3.670,3.642
+2000,and alternating calls,2,2x1,2.114,1.753

@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet build -c Release WhoWaits.slnx
+      - run: dotnet run -c Release --no-build --project tests/WhoWaits.Checks
+      - run: dotnet run -c Release --no-build --project src/WhoWaits.Cli -- ablation 200

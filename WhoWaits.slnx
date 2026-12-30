@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WhoWaits.Core/WhoWaits.Core.csproj" />
+    <Project Path="src/WhoWaits.Messages/WhoWaits.Messages.fsproj" />
+    <Project Path="src/WhoWaits.Cli/WhoWaits.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WhoWaits.Checks/WhoWaits.Checks.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Choices.fs" />
+    <Compile Include="Network.fs" />
+    <Compile Include="Simulation.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WhoWaits.Core\WhoWaits.Core.csproj" />
+  </ItemGroup>
+</Project>
