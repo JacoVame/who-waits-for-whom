@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il tamburo · Chi aspetta chi</title>
+<meta name="description" content="Un tamburo da battere, con il passo regolabile fra 0,50 e 0,90. Sopra 0,707 il calcolo esplode.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#0c0a14);--ink:light-dark(#1b1729,#ebe8f5);--mute:light-dark(#5d576f,#a39cbf);--v:light-dark(#4a36a0,#a98cff);--o:light-dark(#d1401f,#f2d55c)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:34rem;padding:24px 16px 48px;background:var(--bg);color:var(--ink);font:1.05rem/1.55 system-ui,sans-serif}
+h1{font-size:1.9rem;line-height:1.15;margin:0 0 .4rem}p{margin:.8rem 0}a{color:var(--v)}
+canvas{display:block;width:100%;max-width:440px;height:auto;margin:20px auto 0;image-rendering:pixelated;background:#35276e;cursor:pointer}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:16px 0 0}
+input{flex:1 1 160px;min-height:44px;accent-color:var(--v)}output{font-weight:700;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:var(--v);color:light-dark(#fff,#0c0a14);cursor:pointer}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}#say{min-height:3.1em;color:var(--mute)}footer{margin-top:2rem;font-size:.9rem;color:var(--mute)}
+</style></head><body>
+<main>
+<h1>Il tamburo</h1>
+<p>Scegli un passo e batti. In due dimensioni il limite è 0,707: sotto, l'onda resta un'onda.</p>
+<canvas id="drum" width="101" height="101" role="img" aria-label="Il tamburo visto dall'alto. Toccalo per batterlo in quel punto"></canvas>
+<div class="ctl"><label for="lam">Passo <output id="lamv" for="lam">0,60</output></label><input id="lam" type="range" min="0.5" max="0.9" step="0.01" value="0.6"><button id="hit" type="button">Batti il tamburo</button></div>
+<p id="say" aria-live="polite">Il tamburo è fermo.</p>
+<p>Ogni punto calcola il proprio domani da sé stesso e da quattro vicini, come nella tesina del 2005. Una notizia fa una casella per istante, e in diagonale solo 0,707.</p>
+</main>
+<footer>Accompagna il saggio <a href="https://www.gagliano.dev/p/chi-aspetta-chi/">Chi aspetta chi</a> · © Jacob Vame</footer>
+<script>{
+const N=101,$=id=>document.getElementById(id),c=$('drum'),x=c.getContext('2d'),img=x.createImageData(N,N),lam=$('lam'),out=$('lamv'),say=$('say'),it=v=>v.toFixed(2).replace('.',',');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let a,b,l2,step,raf=0;
+function draw(){const d=img.data;for(let k=0;k<N*N;k++){const v=Math.max(-1,Math.min(1,b[k]*2.2)),t=Math.abs(v),q=v>0?[255,190,60]:[90,205,245],o=k*4;
+ if(!Number.isFinite(b[k])){d[o]=255;d[o+1]=98;d[o+2]=77}else{d[o]=53+(q[0]-53)*t;d[o+1]=39+(q[1]-39)*t;d[o+2]=110+(q[2]-110)*t}d[o+3]=255}x.putImageData(img,0,0)}
+function strike(p,q){a=new Float32Array(N*N);b=new Float32Array(N*N);l2=lam.value**2;step=0;
+ for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++)a[i*N+j]=b[i*N+j]=1.4*Math.exp(-((i-p)**2+(j-q)**2)/18)}
+function tick(){let m=0;for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++){const k=i*N+j;a[k]=2*b[k]-a[k]+l2*(b[k+N]+b[k+1]+b[k-N]+b[k-1]-4*b[k])}
+ [a,b]=[b,a];step++;for(const v of b){const t=Math.abs(v);if(!(t<=m))m=t}return m}
+function end(m){const L=it(+lam.value);
+ if(!(m<=30)){say.textContent='Passo '+L+': dopo '+step+' istanti il calcolo è esploso.';return true}
+ if(step>=700){say.textContent='Passo '+L+': settecento istanti e l’onda è ancora un’onda.';return true}return false}
+function run(p,q){cancelAnimationFrame(raf);strike(p,q);say.textContent='Passo '+it(+lam.value)+': l’onda corre.';
+ // Reduced motion: no animation, only the final state.
+ if(still.matches){let m;do m=tick();while(!end(m));draw();return}
+ const f=()=>{let m=0;for(let s=0;s<2&&!(m>30)&&step<700;s++)m=tick();draw();if(!end(m))raf=requestAnimationFrame(f)};f()}
+lam.addEventListener('input',()=>{out.textContent=it(+lam.value)});
+$('hit').addEventListener('click',()=>run(38,44));
+c.addEventListener('click',e=>{const r=c.getBoundingClientRect(),g=v=>Math.max(4,Math.min(N-5,Math.floor(v*N)));run(g((e.clientY-r.top)/r.height),g((e.clientX-r.left)/r.width))});
+strike(38,44);for(let s=0;s<26;s++)tick();draw();
+}</script></body></html>
