@@ -26,17 +26,17 @@ button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:0;bo
 <script>{
 const N=101,$=id=>document.getElementById(id),c=$('drum'),x=c.getContext('2d'),img=x.createImageData(N,N),lam=$('lam'),out=$('lamv'),say=$('say'),it=v=>v.toFixed(2).replace('.',',');
 const still=matchMedia('(prefers-reduced-motion: reduce)');
-let a,b,l2,step,raf=0;
+let a,b,l2,used,step,raf=0; // used: the step this run started with, whatever the slider says now
 function draw(){const d=img.data;for(let k=0;k<N*N;k++){const v=Math.max(-1,Math.min(1,b[k]*2.2)),t=Math.abs(v),q=v>0?[255,190,60]:[90,205,245],o=k*4;
  if(!Number.isFinite(b[k])){d[o]=255;d[o+1]=98;d[o+2]=77}else{d[o]=53+(q[0]-53)*t;d[o+1]=39+(q[1]-39)*t;d[o+2]=110+(q[2]-110)*t}d[o+3]=255}x.putImageData(img,0,0)}
-function strike(p,q){a=new Float32Array(N*N);b=new Float32Array(N*N);l2=lam.value**2;step=0;
+function strike(p,q){a=new Float32Array(N*N);b=new Float32Array(N*N);used=+lam.value;l2=used**2;step=0;
  for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++)a[i*N+j]=b[i*N+j]=1.4*Math.exp(-((i-p)**2+(j-q)**2)/18)}
 function tick(){let m=0;for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++){const k=i*N+j;a[k]=2*b[k]-a[k]+l2*(b[k+N]+b[k+1]+b[k-N]+b[k-1]-4*b[k])}
  [a,b]=[b,a];step++;for(const v of b){const t=Math.abs(v);if(!(t<=m))m=t}return m}
-function end(m){const L=it(+lam.value);
+function end(m){const L=it(used);
  if(!(m<=30)){say.textContent='Passo '+L+': dopo '+step+' istanti il calcolo è esploso.';return true}
  if(step>=700){say.textContent='Passo '+L+': settecento istanti e l’onda è ancora un’onda.';return true}return false}
-function run(p,q){cancelAnimationFrame(raf);strike(p,q);say.textContent='Passo '+it(+lam.value)+': l’onda corre.';
+function run(p,q){cancelAnimationFrame(raf);strike(p,q);say.textContent='Passo '+it(used)+': l’onda corre.';
  // Reduced motion: no animation, only the final state.
  if(still.matches){let m;do m=tick();while(!end(m));draw();return}
  const f=()=>{let m=0;for(let s=0;s<2&&!(m>30)&&step<700;s++)m=tick();draw();if(!end(m))raf=requestAnimationFrame(f)};f()}
